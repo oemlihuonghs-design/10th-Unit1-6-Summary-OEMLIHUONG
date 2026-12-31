@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkFlow — Grade 10 English Exam Portal (Units 1A–5B)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin: 2px 0 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: #94a3b8; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover:not(:disabled) { background: #e2e8f0; color: var(--text); }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-lg { padding: 12px 20px; font-size: 15px; border-radius: 12px; }
+    .btn-block { width: 100%; }
+
+    /* Containers & Cards */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .container-narrow {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 18px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* Badges & Alerts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-slate { background: #f1f5f9; color: #475569; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid transparent;
+    }
+    .alert-error { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .alert-warning { background: var(--warning-soft); color: #92400e; border-color: #fde68a; }
+    .alert-success { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .alert-info { background: var(--primary-soft); color: #1e40af; border-color: #bfdbfe; }
+
+    /* Form Controls */
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .input-code {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+      padding: 14px 16px;
+    }
+
+    /* Dropzone (matches user's clean upload card) */
+    .dropzone {
+      border: 2px dashed #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6ff 100%);
+      border-radius: 16px;
+      padding: 34px 22px;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: #dbeafe;
+      transform: scale(1.01);
+    }
+    .dropzone-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--primary);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+    }
+    .dropzone h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .dropzone p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .dropzone-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Page Thumbnails */
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .page-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .page-thumb-wrap {
+      height: 175px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .page-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .page-num-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .page-card-footer {
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0;
+    }
+    .icon-btn:hover { background: #f1f5f9; color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    /* Teacher Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 11px 18px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Filters & Table */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Grading Workspace Split */
+    .grade-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grade-split { grid-template-columns: 1fr; }
+    }
+    .viewer-stage {
+      background: #0f172a;
+      border-radius: 12px;
+      min-height: 440px;
+      max-height: 680px;
+      overflow: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .canvas-stack {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    .canvas-stack img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .canvas-stack canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 600px) {
+      .parts-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .part-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .part-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .part-box input {
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Spinner & Toast */
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    .spinner-dark {
+      border-color: rgba(37, 99, 235, 0.2);
+      border-top-color: var(--primary);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      z-index: 200;
+      max-width: 380px;
+    }
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 13px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-0 { margin-bottom: 0; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">MF</div>
+        <div>
+          <h1 class="brand-title">MarkFlow Exam Portal</h1>
+          <p class="brand-sub">Grade 10 English · Units 1A–5B Summative Test</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="connection-pill" class="badge badge-green">Google Sheet Connected</span>
+        <button id="btn-open-teacher-login" class="btn btn-outline btn-sm" onclick="openTeacherModal()">Teacher Login</button>
+        <button id="btn-sync-top" class="btn btn-outline btn-sm hidden" onclick="syncTeacherData(true)">Sync Google Sheet</button>
+        <button id="btn-lock-teacher" class="btn btn-outline btn-sm hidden" onclick="exitTeacherMode()">Student View</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STUDENT VIEW (DEFAULT PUBLIC PORTAL — ZERO SCORES SHOWN)
+       ========================================================= -->
+  <main id="student-portal" class="container-narrow">
+
+    <!-- STEP 1: STUDENT CODE LOGIN GATE -->
+    <section id="student-gate-card" class="card">
+      <div style="text-align:center; margin-bottom:22px;">
+        <span class="badge badge-blue" style="margin-bottom:10px;">Student Submission Portal</span>
+        <h2 style="margin:0 0 6px; font-size:24px; font-weight:800;">Enter Your Student Code</h2>
+        <p class="text-muted text-sm" style="margin:0;">
+          Use your official 6-digit student code to unlock the upload page.<br />
+          Wrong codes are blocked automatically. Scores stay private to your teacher.
+        </p>
+      </div>
+
+      <div id="gate-error" class="alert alert-error hidden"></div>
+
+      <form id="student-code-form" onsubmit="handleVerifyStudentCode(event)">
+        <label class="label" for="student-code-input" style="text-align:center;">Student Code</label>
+        <input
+          id="student-code-input"
+          class="input input-code mono"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="e.g. 774683"
+          maxlength="24"
+          required
+        />
+        <button id="btn-verify-code" type="submit" class="btn btn-primary btn-lg btn-block mt-4">
+          Unlock Submission Portal
+        </button>
+      </form>
+
+      <div class="card-soft mt-4 text-sm text-muted" style="text-align:center;">
+        Need to replace a missing page? Log in with your same code and upload again — your latest upload will automatically update your submission.
+      </div>
+    </section>
+
+    <!-- STEP 2: UPLOAD PDF / IMAGES / PASTE -->
+    <section id="student-upload-card" class="card hidden">
+      <div class="flex-between" style="margin-bottom:16px;">
+        <div>
+          <span class="badge badge-green">Code Verified</span>
+          <span id="verified-code-badge" class="badge badge-slate mono" style="margin-left:6px;"></span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="resetStudentSession()">Change Code</button>
+      </div>
+
+      <div id="resubmit-notice" class="alert alert-warning hidden">
+        <span><strong>Previous submission found:</strong> Uploading again will replace and update your earlier submission. Make sure to include all exam pages.</span>
+      </div>
+
+      <div id="upload-error" class="alert alert-error hidden"></div>
+
+      <div
+        id="student-dropzone"
+        class="dropzone"
+        onclick="triggerStudentFilePicker(event)"
+        ondragover="handleDragOver(event)"
+        ondragleave="handleDragLeave(event)"
+        ondrop="handleDropFiles(event)"
+      >
+        <div class="dropzone-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          </svg>
+        </div>
+        <h3>Upload PDF, Drop Photos, or Press Ctrl+V</h3>
+        <p>Select your exam PDF or all handwritten pages in order (JPG, PNG, PDF).</p>
+        <div class="dropzone-btns">
+          <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); document.getElementById('student-file-input').click();">
+            Select PDF or Images
+          </button>
+          <button type="button" class="btn btn-outline" onclick="event.stopPropagation(); document.getElementById('student-camera-input').click();">
+            Take Photo
+          </button>
+          <button type="button" class="btn btn-outline" onclick="event.stopPropagation(); handlePasteButton('student');">
+            Paste Image (Ctrl+V)
+          </button>
+        </div>
+        <input id="student-file-input" type="file" accept=".pdf,application/pdf,image/*" multiple class="hidden" onchange="handleSelectedFiles(this.files, 'student'); this.value='';" />
+        <input id="student-camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSelectedFiles(this.files, 'student'); this.value='';" />
+      </div>
+
+      <div id="student-processing-bar" class="alert alert-info mt-3 hidden">
+        <span class="spinner spinner-dark"></span>
+        <span id="student-processing-text">Processing pages...</span>
+      </div>
+
+      <div id="student-pages-section" class="hidden mt-4">
+        <div class="flex-between">
+          <strong id="student-page-count">0 pages ready</strong>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="student-size-estimate" class="text-sm text-muted"></span>
+            <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearStudentPages()">Clear All</button>
+          </div>
+        </div>
+        <div id="student-page-grid" class="page-grid"></div>
+      </div>
+
+      <div class="mt-4">
+        <button id="btn-submit-exam" type="button" class="btn btn-success btn-lg btn-block" onclick="submitStudentExam()" disabled>
+          Submit My Exam Paper
+        </button>
+        <p class="text-sm text-muted mt-2" style="text-align:center;">
+          Your work is uploaded directly to your teacher's private Google Drive &amp; Sheet.
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 3: SCORE-FREE CONFIRMATION RECEIPT -->
+    <section id="student-receipt-card" class="card hidden" style="text-align:center;">
+      <div style="width:64px; height:64px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 id="receipt-title" style="margin:0 0 8px; font-size:24px; font-weight:800;">Submission Received!</h2>
+      <p id="receipt-subtitle" class="text-muted" style="margin:0 0 20px;">
+        Your exam paper has been sent privately to your teacher. Scores are not shown on this portal.
+      </p>
+
+      <div class="card-soft" style="text-align:left; max-width:420px; margin:0 auto 22px;">
+        <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border);">
+          <span class="text-muted text-sm">Student Code</span>
+          <strong id="receipt-code" class="mono"></strong>
+        </div>
+        <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border);">
+          <span class="text-muted text-sm">Pages Uploaded</span>
+          <strong id="receipt-pages"></strong>
+        </div>
+        <div class="flex-between" style="padding:6px 0;">
+          <span class="text-muted text-sm">Recorded Time</span>
+          <strong id="receipt-time" class="text-sm"></strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="reopenUploadForUpdate()">Forgot a Page? Re-upload</button>
+        <button type="button" class="btn btn-primary" onclick="resetStudentSession()">Done / Sign Out</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       TEACHER WORKSPACE (UNLOCKED ONLY VIA VALID TEACHER_PIN)
+       ========================================================= -->
+  <main id="teacher-workspace" class="container hidden">
+    <div class="tabs">
+      <button id="tab-btn-gradebook" class="tab-btn active" onclick="switchTeacherTab('gradebook')">Gradebook &amp; Roster</button>
+      <button id="tab-btn-grader" class="tab-btn" onclick="switchTeacherTab('grader')">Grading Workspace</button>
+      <button id="tab-btn-settings" class="tab-btn" onclick="switchTeacherTab('settings')">Share &amp; Sheets</button>
+    </div>
+
+    <!-- TAB 1: GRADEBOOK & ROSTER -->
+    <section id="teacher-tab-gradebook">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Roster</div>
+          <div id="kpi-total" class="kpi-val">0</div>
+          <div class="kpi-sub">From private Roster tab</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Submitted</div>
+          <div id="kpi-submitted" class="kpi-val" style="color:var(--primary);">0</div>
+          <div id="kpi-submitted-pct" class="kpi-sub">0% turned in</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Graded</div>
+          <div id="kpi-graded" class="kpi-val" style="color:var(--success);">0</div>
+          <div id="kpi-avg" class="kpi-sub">Avg: —</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Not Yet Submitted</div>
+          <div id="kpi-missing" class="kpi-val" style="color:var(--warning);">0</div>
+          <div class="kpi-sub">Waiting for upload</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="gb-search" class="input" style="max-width:290px;" type="text" placeholder="Search code, name, Khmer name..." oninput="renderGradebook()" />
+        <select id="gb-class-filter" class="select" style="width:auto; min-width:130px;" onchange="renderGradebook()">
+          <option value="ALL">All Classes</option>
+        </select>
+        <select id="gb-status-filter" class="select" style="width:auto; min-width:165px;" onchange="renderGradebook()">
+          <option value="ALL">All Statuses</option>
+          <option value="SUBMITTED">Submitted (Any)</option>
+          <option value="PENDING">Submitted · Pending</option>
+          <option value="GRADED">Graded</option>
+          <option value="MISSING">Not Submitted</option>
+        </select>
+        <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="syncTeacherData(true)">Refresh from Sheet</button>
+          <button class="btn btn-primary btn-sm" onclick="exportGradebookCSV()">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Official Name</th>
+              <th>Class</th>
+              <th>Status</th>
+              <th>Score (/100)</th>
+              <th>Parts (1–5)</th>
+              <th>Pages</th>
+              <th>Submitted At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="gradebook-tbody">
+            <tr><td colspan="9" style="text-align:center; padding:32px; color:var(--text-light);">Loading roster and scores from Google Sheet...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: GRADING WORKSPACE -->
+    <section id="teacher-tab-grader" class="hidden">
+      <div class="card" style="padding:18px 22px; margin-bottom:18px;">
+        <div class="flex-between">
+          <div>
+            <span class="badge badge-blue mono" id="gw-code-badge">No Student Selected</span>
+            <strong id="gw-student-name" style="font-size:18px; margin-left:8px;">Select a student from the Gradebook</strong>
+            <span id="gw-student-meta" class="text-muted text-sm" style="margin-left:8px;"></span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="gw-student-picker" class="select" style="width:auto; min-width:240px; padding:8px 12px; font-size:14px;" onchange="selectStudentForGrading(this.value)">
+              <option value="">Jump to student...</option>
+            </select>
+            <a id="gw-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden">Open Drive Folder</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grade-split">
+        <!-- LEFT: EXAM PAPER VIEWER + RED PEN -->
+        <div class="card" style="padding:18px;">
+          <div class="flex-between" style="margin-bottom:12px;">
+            <strong style="font-size:15px;">Student Paper Viewer</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="document.getElementById('teacher-file-input').click()">Load Local PDF/Images</button>
+              <button class="btn btn-outline btn-sm" onclick="handlePasteButton('teacher')">Paste (Ctrl+V)</button>
+              <button id="btn-toggle-pen" class="btn btn-outline btn-sm" onclick="toggleRedPen()">Red Pen: Off</button>
+              <button class="btn btn-ghost btn-sm" onclick="clearPenMarks()">Clear Ink</button>
+              <input id="teacher-file-input" type="file" accept=".pdf,application/pdf,image/*" multiple class="hidden" onchange="handleSelectedFiles(this.files, 'teacher'); this.value='';" />
+            </div>
+          </div>
+
+          <div id="teacher-viewer-stage" class="viewer-stage">
+            <div id="teacher-viewer-empty" style="text-align:center; color:#cbd5e1; max-width:360px; padding:24px;">
+              <p style="margin:0 0 10px; font-weight:600; color:#fff;">Inspect Submitted Pages</p>
+              <p class="text-sm" style="margin:0 0 14px; color:#94a3b8;">
+                Click <strong>Open Drive Folder</strong> above to view the student's uploaded pages directly in Google Drive, or load/paste a PDF or screenshot here to annotate with the Red Pen.
+              </p>
+            </div>
+            <div id="teacher-canvas-stack" class="canvas-stack hidden">
+              <img id="teacher-page-img" alt="Student exam page" />
+              <canvas id="teacher-pen-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="teacher-page-nav" class="flex-between mt-3 hidden">
+            <button class="btn btn-outline btn-sm" onclick="stepTeacherPage(-1)">Previous Page</button>
+            <span id="teacher-page-indicator" class="text-sm text-muted">Page 1 of 1</span>
+            <button class="btn btn-outline btn-sm" onclick="stepTeacherPage(1)">Next Page</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: 100-MARK SCORING PANEL -->
+        <div class="card" style="padding:20px;">
+          <div class="flex-between">
+            <div>
+              <h3 style="margin:0; font-size:17px;">Units 1A–5B Score Sheet</h3>
+              <p class="text-muted text-sm" style="margin:2px 0 0;">Official name is always locked to Student Code.</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:28px; font-weight:800; color:var(--primary); line-height:1;">
+                <span id="gw-total-display">—</span><span style="font-size:14px; color:var(--text-light);"> / 100</span>
+              </div>
+              <span id="gw-letter-badge" class="badge badge-slate mt-2">Not Graded</span>
+            </div>
+          </div>
+
+          <div class="parts-grid">
+            <div class="part-box">
+              <label for="score-p1">Part 1</label>
+              <input id="score-p1" type="number" min="0" max="100" step="0.5" placeholder="0" oninput="recalcTotalFromParts()" />
+            </div>
+            <div class="part-box">
+              <label for="score-p2">Part 2</label>
+              <input id="score-p2" type="number" min="0" max="100" step="0.5" placeholder="0" oninput="recalcTotalFromParts()" />
+            </div>
+            <div class="part-box">
+              <label for="score-p3">Part 3</label>
+              <input id="score-p3" type="number" min="0" max="100" step="0.5" placeholder="0" oninput="recalcTotalFromParts()" />
+            </div>
+            <div class="part-box">
+              <label for="score-p4">Part 4</label>
+              <input id="score-p4" type="number" min="0" max="100" step="0.5" placeholder="0" oninput="recalcTotalFromParts()" />
+            </div>
+            <div class="part-box">
+              <label for="score-p5">Part 5</label>
+              <input id="score-p5" type="number" min="0" max="100" step="0.5" placeholder="0" oninput="recalcTotalFromParts()" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+            <div>
+              <label class="label" for="score-total">Total Score (0–100)</label>
+              <input id="score-total" class="input" type="number" min="0" max="100" step="0.5" placeholder="Auto-sum or enter directly" oninput="updateTotalBadge()" />
+            </div>
+            <div>
+              <label class="label" for="score-status">Grading Status</label>
+              <select id="score-status" class="select">
+                <option value="Teacher Graded">Teacher Graded</option>
+                <option value="AI Graded">AI Graded</option>
+                <option value="Submitted · Pending Review">Submitted · Pending Review</option>
+                <option value="Needs Follow-up">Needs Follow-up</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label class="label" for="score-notes">Teacher Feedback / AI Grading Notes</label>
+            <textarea id="score-notes" class="textarea" rows="4" placeholder="Add notes about handwriting, writing rubric, or missed items..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btn-save-grade" class="btn btn-success" style="flex:1;" onclick="saveCurrentGrade(false)">
+              Save Score to Google Sheet
+            </button>
+            <button id="btn-save-next" class="btn btn-primary" onclick="saveCurrentGrade(true)">
+              Save &amp; Next Submitted
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHARE & SHEETS SETTINGS -->
+    <section id="teacher-tab-settings" class="hidden">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Google Sheet Backend Connection</h3>
+          <p class="text-sm text-muted" style="margin:0 0 16px;">
+            This site is already pre-linked to your Google Apps Script Web App. You only need to edit this URL if you create a brand-new deployment.
+          </p>
+
+          <label class="label" for="settings-script-url">Google Apps Script Web App URL (/exec)</label>
+          <input id="settings-script-url" class="input mono text-sm" type="url" />
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="saveScriptUrlSetting()">Save URL</button>
+            <button class="btn btn-outline btn-sm" onclick="testBackendConnection()">Test Connection</button>
+            <button class="btn btn-ghost btn-sm" onclick="resetDefaultScriptUrl()">Reset to Built-in URL</button>
+          </div>
+
+          <div id="settings-test-output" class="alert alert-info mt-3 hidden"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+          <h4 style="margin:0 0 6px;">Share Link With Students</h4>
+          <p class="text-sm text-muted" style="margin:0 0 10px;">
+            Once hosted (for example on Netlify Drop), send your website link directly to students. They will land on the Student Code Login screen and can never view your sheet or scores.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input id="student-share-url" class="input mono text-sm" type="text" readonly />
+            <button class="btn btn-outline btn-sm" onclick="copyShareUrl()">Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Update Student Roster (.xlsx / .csv)</h3>
+          <p class="text-sm text-muted" style="margin:0 0 14px;">
+            Your Google Sheet's <strong>Roster</strong> tab already contains your 171 students. Use this only if you add or change students later. Column 1 = Code, Column 2 = Name, Column 3 = Class.
+          </p>
+          <input id="roster-file-input" type="file" accept=".xlsx,.xls,.csv" class="input" onchange="handleRosterFileImport(this.files[0])" />
+          <div id="roster-import-preview" class="card-soft mt-3 hidden">
+            <div class="flex-between">
+              <strong id="roster-import-summary">0 students ready</strong>
+              <button id="btn-push-roster" class="btn btn-success btn-sm" onclick="pushRosterToSheet()">Push to Google Sheet</button>
+            </div>
+            <p class="text-sm text-muted mt-2 mb-0" id="roster-import-sample"></p>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+          <h4 style="margin:0 0 6px;">Security Reminder</h4>
+          <ul class="text-sm text-muted" style="padding-left:18px; margin:6px 0 0;">
+            <li>Keep your Google Spreadsheet sharing set to <strong>Restricted (Only you)</strong>.</li>
+            <li>Student names, codes, and scores are never embedded inside this HTML file.</li>
+            <li>To change your Teacher PIN, update <code>TEACHER_PIN</code> in Apps Script &rarr; Project Settings &rarr; Script Properties.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEACHER LOGIN MODAL -->
+  <div id="teacher-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeTeacherModal()">
+    <div class="modal">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h3 style="margin:0; font-size:19px;">Teacher Login</h3>
+        <button class="icon-btn" onclick="closeTeacherModal()" aria-label="Close">&times;</button>
+      </div>
+      <p class="text-sm text-muted" style="margin:0 0 14px;">
+        Enter your private <code>TEACHER_PIN</code> (verified securely against your Google Apps Script).
+      </p>
+
+      <div id="teacher-login-error" class="alert alert-error hidden"></div>
+
+      <form onsubmit="handleTeacherLogin(event)">
+        <label class="label" for="teacher-pin-input">Teacher PIN</label>
+        <div style="display:flex; gap:8px;">
+          <input
+            id="teacher-pin-input"
+            class="input mono"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Enter PIN (e.g. 2026)"
+            required
+          />
+          <button type="button" class="btn btn-outline btn-sm" onclick="togglePinVisibility()">Show</button>
+        </div>
+        <button id="btn-teacher-unlock" type="submit" class="btn btn-primary btn-block mt-4">
+          Unlock Teacher Workspace
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION (Pre-linked to your deployed Google Apps Script Web App)
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9BJ9y0R0xlgxOR2BqEzcy-ad_ClzAxJWR0kvC9oVkskvOXmz5pSoywL0P3EvoW6xIwQ/exec';
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const state = {
+      scriptUrl: DEFAULT_SCRIPT_URL,
+      verifiedCode: '',
+      alreadySubmitted: false,
+      studentPages: [], // { name, mimeType, dataUrl, sizeBytes }
+      teacherPin: '',
+      isTeacher: false,
+      roster: [],
+      submissions: [],
+      selectedCode: '',
+      teacherPages: [],
+      teacherPageIdx: 0,
+      penEnabled: false,
+      penDrawing: false,
+      pendingRosterImport: []
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlEp = params.get('ep');
+      const savedUrl = localStorage.getItem('markflow_script_url');
+
+      if (urlEp && urlEp.startsWith('https://script.google.com/')) {
+        state.scriptUrl = urlEp;
+      } else if (savedUrl && savedUrl.startsWith('https://script.google.com/')) {
+        state.scriptUrl = savedUrl;
+      } else {
+        state.scriptUrl = DEFAULT_SCRIPT_URL;
+      }
+
+      document.getElementById('settings-script-url').value = state.scriptUrl;
+      updateShareUrlField();
+
+      // Restore teacher session in current browser tab if already authenticated
+      const sessionPin = sessionStorage.getItem('markflow_teacher_pin');
+      if (sessionPin) {
+        state.teacherPin = sessionPin;
+        enterTeacherMode(false);
+      }
+
+      // Global paste listener (Ctrl+V / Cmd+V)
+      window.addEventListener('paste', handleGlobalPaste);
+
+      // Pen drawing listeners
+      initRedPenCanvas();
+    });
+
+    // =========================================================================
+    // GOOGLE APPS SCRIPT API CLIENT (CORS-SAFE)
+    // =========================================================================
+    async function callGas(payload) {
+      const endpoint = (state.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const rawText = await response.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch (err) {
+        if (rawText.indexOf('accounts.google.com') !== -1 || rawText.indexOf('<!DOCTYPE html') !== -1) {
+          throw new Error('Google Apps Script returned a login page instead of JSON. In Apps Script, verify Deploy -> Manage deployments has "Who has access: Anyone".');
+        }
+        throw new Error('Unexpected response from Google Sheet backend.');
+      }
+      return data;
+    }
+
+    // =========================================================================
+    // STUDENT CODE LOGIN & SUBMISSION FLOW
+    // =========================================================================
+    async function handleVerifyStudentCode(event) {
+      event.preventDefault();
+      const input = document.getElementById('student-code-input');
+      const code = input.value.trim().toUpperCase();
+      const errBox = document.getElementById('gate-error');
+      const btn = document.getElementById('btn-verify-code');
+
+      errBox.classList.add('hidden');
+      if (!code) {
+        showInlineError(errBox, 'Please enter your Student Code.');
+        return;
+      }
+
+      setButtonLoading(btn, true, 'Checking Code...');
+      try {
+        const res = await callGas({ action: 'verify_student_code', code: code });
+        if (!res.ok || !res.valid) {
+          showInlineError(errBox, res.error || 'Wrong Student Code — Access denied.');
+          input.select();
+          return;
+        }
+
+        state.verifiedCode = code;
+        state.alreadySubmitted = Boolean(res.alreadySubmitted);
+        state.studentPages = [];
+
+        document.getElementById('verified-code-badge').textContent = 'Code: ' + code;
+        document.getElementById('resubmit-notice').classList.toggle('hidden', !state.alreadySubmitted);
+        document.getElementById('btn-submit-exam').textContent = state.alreadySubmitted
+          ? 'Update My Submission'
+          : 'Submit My Exam Paper';
+
+        document.getElementById('student-gate-card').classList.add('hidden');
+        document.getElementById('student-receipt-card').classList.add('hidden');
+        document.getElementById('student-upload-card').classList.remove('hidden');
+        document.getElementById('upload-error').classList.add('hidden');
+        renderStudentPages();
+      } catch (err) {
+        showInlineError(errBox, err.message || 'Could not reach the server. Please check your internet connection.');
+      } finally {
+        setButtonLoading(btn, false, 'Unlock Submission Portal');
+      }
+    }
+
+    function resetStudentSession() {
+      state.verifiedCode = '';
+      state.alreadySubmitted = false;
+      state.studentPages = [];
+      document.getElementById('student-code-input').value = '';
+      document.getElementById('gate-error').classList.add('hidden');
+      document.getElementById('upload-error').classList.add('hidden');
+      document.getElementById('student-upload-card').classList.add('hidden');
+      document.getElementById('student-receipt-card').classList.add('hidden');
+      document.getElementById('student-gate-card').classList.remove('hidden');
+      document.getElementById('student-code-input').focus();
+    }
+
+    function reopenUploadForUpdate() {
+      state.alreadySubmitted = true;
+      state.studentPages = [];
+      document.getElementById('resubmit-notice').classList.remove('hidden');
+      document.getElementById('btn-submit-exam').textContent = 'Update My Submission';
+      document.getElementById('student-receipt-card').classList.add('hidden');
+      document.getElementById('student-upload-card').classList.remove('hidden');
+      renderStudentPages();
+    }
+
+    function triggerStudentFilePicker(event) {
+      if (event.target.closest('button')) return;
+      document.getElementById('student-file-input').click();
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      document.getElementById('student-dropzone').classList.add('dragover');
+    }
+
+    function handleDragLeave(event) {
+      event.preventDefault();
+      document.getElementById('student-dropzone').classList.remove('dragover');
+    }
+
+    function handleDropFiles(event) {
+      event.preventDefault();
+      document.getElementById('student-dropzone').classList.remove('dragover');
+      if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) {
+        handleSelectedFiles(event.dataTransfer.files, 'student');
+      }
+    }
+
+    function handleGlobalPaste(event) {
+      const items = event.clipboardData && event.clipboardData.items;
+      if (!items) return;
+      const files = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].kind === 'file') {
+          const f = items[i].getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (!files.length) return;
+
+      if (state.isTeacher && !document.getElementById('teacher-tab-grader').classList.contains('hidden')) {
+        handleSelectedFiles(files, 'teacher');
+      } else if (!state.isTeacher && !document.getElementById('student-upload-card').classList.contains('hidden')) {
+        handleSelectedFiles(files, 'student');
+      }
+    }
+
+    async function handlePasteButton(target) {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        showToast('Press Ctrl+V (or Cmd+V on Mac) to paste your copied image.', 'info');
+        return;
+      }
+      try {
+        const clipItems = await navigator.clipboard.read();
+        const files = [];
+        for (const item of clipItems) {
+          const imgType = item.types.find(t => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            files.push(new File([blob], 'pasted_page.png', { type: imgType }));
+          }
+        }
+        if (files.length) {
+          handleSelectedFiles(files, target);
+        } else {
+          showToast('No image found on clipboard. Copy an image first, then paste.', 'error');
+        }
+      } catch (err) {
+        showToast('Press Ctrl+V (or Cmd+V) directly on the page to paste.', 'info');
+      }
+    }
+
+    async function handleSelectedFiles(fileList, target) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      const isStudent = target === 'student';
+      const procBar = document.getElementById('student-processing-bar');
+      const procText = document.getElementById('student-processing-text');
+      const errBox = document.getElementById('upload-error');
+      if (isStudent) {
+        errBox.classList.add('hidden');
+        procBar.classList.remove('hidden');
+      }
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+          const isImg = file.type.startsWith('image/');
+
+          if (isPdf) {
+            if (isStudent) procText.textContent = 'Reading PDF pages from ' + file.name + '...';
+            const pdfPages = await convertPdfToPages(file);
+            if (isStudent) {
+              state.studentPages.push(...pdfPages);
+            } else {
+              state.teacherPages.push(...pdfPages);
+            }
+          } else if (isImg) {
+            if (isStudent) procText.textContent = 'Optimizing image ' + (i + 1) + ' of ' + files.length + '...';
+            const page = await compressImageFile(file);
+            if (isStudent) {
+              state.studentPages.push(page);
+            } else {
+              state.teacherPages.push(page);
+            }
+          } else {
+            showToast('Skipped unsupported file: ' + file.name, 'error');
+          }
+        }
+
+        if (isStudent) {
+          renderStudentPages();
+        } else {
+          state.teacherPageIdx = Math.max(0, state.teacherPages.length - 1);
+          renderTeacherViewer();
+        }
+      } catch (err) {
+        if (isStudent) {
+          showInlineError(errBox, 'Could not read file: ' + err.message);
+        } else {
+          showToast('Could not load file: ' + err.message, 'error');
+        }
+      } finally {
+        if (isStudent) procBar.classList.add('hidden');
+      }
+    }
+
+    async function convertPdfToPages(file) {
+      if (!window.pdfjsLib) {
+        // Fallback: send raw PDF directly
+        const dataUrl = await readFileAsDataUrl(file);
+        return [{
+          name: file.name,
+          mimeType: 'application/pdf',
+          dataUrl: dataUrl,
+          isRawPdf: true,
+          sizeBytes: Math.round(dataUrl.length * 0.75)
+        }];
+      }
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pages = [];
+      const baseName = file.name.replace(/\.pdf$/i, '');
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = Math.min(2.0, 1550 / Math.max(baseViewport.width, baseViewport.height));
+        const viewport = page.getViewport({ scale: Math.max(1.1, scale) });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        pages.push({
+          name: baseName + '_p' + p + '.jpg',
+          mimeType: 'image/jpeg',
+          dataUrl: dataUrl,
+          sizeBytes: Math.round(dataUrl.length * 0.75)
+        });
+      }
+      return pages;
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Unsupported or corrupted image.'));
+          img.onload = () => {
+            const maxDim = 1700;
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+            const cleanName = (file.name || 'exam_page').replace(/\.[^.]+$/, '') + '.jpg';
+            resolve({
+              name: cleanName,
+              mimeType: 'image/jpeg',
+              dataUrl: dataUrl,
+              sizeBytes: Math.round(dataUrl.length * 0.75)
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Failed to read file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderStudentPages() {
+      const section = document.getElementById('student-pages-section');
+      const grid = document.getElementById('student-page-grid');
+      const countEl = document.getElementById('student-page-count');
+      const sizeEl = document.getElementById('student-size-estimate');
+      const submitBtn = document.getElementById('btn-submit-exam');
+
+      const pages = state.studentPages;
+      if (!pages.length) {
+        section.classList.add('hidden');
+        submitBtn.disabled = true;
+        grid.innerHTML = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+      submitBtn.disabled = false;
+      countEl.textContent = pages.length + (pages.length === 1 ? ' page ready' : ' pages ready');
+      const totalMb = pages.reduce((acc, p) => acc + (p.sizeBytes || 0), 0) / (1024 * 1024);
+      sizeEl.textContent = totalMb.toFixed(1) + ' MB';
+
+      grid.innerHTML = pages.map((p, idx) => `
+        <div class="page-card">
+          <div class="page-thumb-wrap">
+            <span class="page-num-pill">Page ${idx + 1}</span>
+            ${p.isRawPdf
+              ? `<div style="color:#fff; text-align:center; padding:12px; font-size:13px;">PDF Document<br><span style="opacity:.75; font-size:11px;">${escapeHtml(p.name)}</span></div>`
+              : `<img src="${p.dataUrl}" alt="Page ${idx + 1}" />`
+            }
+          </div>
+          <div class="page-card-footer">
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="icon-btn" title="Move Left" onclick="moveStudentPage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>&larr;</button>
+              <button type="button" class="icon-btn" title="Move Right" onclick="moveStudentPage(${idx}, 1)" ${idx === pages.length - 1 ? 'disabled' : ''}>&rarr;</button>
+              ${p.isRawPdf ? '' : `<button type="button" class="icon-btn" title="Rotate 90°" onclick="rotateStudentPage(${idx})">&#8635;</button>`}
+            </div>
+            <button type="button" class="icon-btn danger" title="Remove Page" onclick="removeStudentPage(${idx})">&times;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveStudentPage(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.studentPages.length) return;
+      const tmp = state.studentPages[idx];
+      state.studentPages[idx] = state.studentPages[target];
+      state.studentPages[target] = tmp;
+      renderStudentPages();
+    }
+
+    function rotateStudentPage(idx) {
+      const page = state.studentPages[idx];
+      if (!page || page.isRawPdf) return;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalHeight;
+        canvas.height = img.naturalWidth;
+        const ctx = canvas.getContext('2d');
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+        page.dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        page.sizeBytes = Math.round(page.dataUrl.length * 0.75);
+        renderStudentPages();
+      };
+      img.src = page.dataUrl;
+    }
+
+    function removeStudentPage(idx) {
+      state.studentPages.splice(idx, 1);
+      renderStudentPages();
+    }
+
+    function clearStudentPages() {
+      state.studentPages = [];
+      renderStudentPages();
+    }
+
+    async function submitStudentExam() {
+      if (!state.verifiedCode || !state.studentPages.length) return;
+      const btn = document.getElementById('btn-submit-exam');
+      const errBox = document.getElementById('upload-error');
+      errBox.classList.add('hidden');
+
+      const originalLabel = btn.textContent;
+      setButtonLoading(btn, true, 'Uploading ' + state.studentPages.length + ' page(s)... Please wait');
+
+      try {
+        const payload = {
+          action: 'student_submit',
+          code: state.verifiedCode,
+          pages: state.studentPages.map((p, idx) => ({
+            name: state.verifiedCode + '_page_' + (idx + 1) + (p.isRawPdf ? '.pdf' : '.jpg'),
+            mimeType: p.mimeType,
+            dataUrl: p.dataUrl
+          }))
+        };
+
+        const res = await callGas(payload);
+        if (!res.ok) {
+          showInlineError(errBox, res.error || 'Submission failed. Please try again.');
+          return;
+        }
+
+        document.getElementById('receipt-title').textContent = res.updated ? 'Submission Updated!' : 'Submission Received!';
+        document.getElementById('receipt-subtitle').textContent = res.updated
+          ? 'Your earlier pages have been replaced with this latest upload. Scores stay private to your teacher.'
+          : 'Your exam paper has been saved privately for your teacher. Scores are not shown on this portal.';
+        document.getElementById('receipt-code').textContent = state.verifiedCode;
+        document.getElementById('receipt-pages').textContent = (res.pagesSaved || state.studentPages.length) + ' page(s)';
+        document.getElementById('receipt-time').textContent = res.timestamp || new Date().toLocaleString();
+
+        document.getElementById('student-upload-card').classList.add('hidden');
+        document.getElementById('student-receipt-card').classList.remove('hidden');
+        state.studentPages = [];
+      } catch (err) {
+        showInlineError(errBox, 'Upload failed: ' + err.message);
+      } finally {
+        setButtonLoading(btn, false, originalLabel);
+      }
+    }
+
+    // =========================================================================
+    // TEACHER AUTHENTICATION & SYNC
+    // =========================================================================
+    function openTeacherModal() {
+      document.getElementById('teacher-login-error').classList.add('hidden');
+      document.getElementById('teacher-pin-input').value = '';
+      document.getElementById('teacher-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacher-pin-input').focus(), 50);
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById('teacher-pin-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleTeacherLogin(event) {
+      event.preventDefault();
+      const pin = document.getElementById('teacher-pin-input').value.trim();
+      const errBox = document.getElementById('teacher-login-error');
+      const btn = document.getElementById('btn-teacher-unlock');
+      errBox.classList.add('hidden');
+
+      setButtonLoading(btn, true, 'Verifying PIN...');
+      try {
+        const res = await callGas({ action: 'ping', pin: pin });
+        if (!res.ok || !res.authorized) {
+          showInlineError(errBox, res.error || 'Invalid Teacher PIN.');
+          return;
+        }
+
+        state.teacherPin = pin;
+        sessionStorage.setItem('markflow_teacher_pin', pin);
+        closeTeacherModal();
+        enterTeacherMode(true);
+      } catch (err) {
+        showInlineError(errBox, err.message || 'Connection failed.');
+      } finally {
+        setButtonLoading(btn, false, 'Unlock Teacher Workspace');
+      }
+    }
+
+    function enterTeacherMode(showWelcomeToast) {
+      state.isTeacher = true;
+      document.getElementById('student-portal').classList.add('hidden');
+      document.getElementById('teacher-workspace').classList.remove('hidden');
+      document.getElementById('btn-open-teacher-login').classList.add('hidden');
+      document.getElementById('btn-sync-top').classList.remove('hidden');
+      document.getElementById('btn-lock-teacher').classList.remove('hidden');
+      syncTeacherData(Boolean(showWelcomeToast));
+    }
+
+    function exitTeacherMode() {
+      state.isTeacher = false;
+      state.teacherPin = '';
+      sessionStorage.removeItem('markflow_teacher_pin');
+      document.getElementById('teacher-workspace').classList.add('hidden');
+      document.getElementById('student-portal').classList.remove('hidden');
+      document.getElementById('btn-open-teacher-login').classList.remove('hidden');
+      document.getElementById('btn-sync-top').classList.add('hidden');
+      document.getElementById('btn-lock-teacher').classList.add('hidden');
+      resetStudentSession();
+    }
+
+    function switchTeacherTab(tab) {
+      ['gradebook', 'grader', 'settings'].forEach(t => {
+        document.getElementById('teacher-tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    async function syncTeacherData(notify) {
+      if (!state.teacherPin) return;
+      try {
+        const res = await callGas({ action: 'get_submissions', pin: state.teacherPin });
+        if (!res.ok) {
+          if (res.authorized === false) {
+            exitTeacherMode();
+            showToast('Session expired. Please log in again.', 'error');
+            return;
+          }
+          throw new Error(res.error || 'Could not fetch scores.');
+        }
+
+        state.roster = Array.isArray(res.roster) ? res.roster : [];
+        state.submissions = Array.isArray(res.submissions) ? res.submissions : [];
+        populateClassFilter();
+        populateStudentPicker();
+        renderGradebook();
+
+        if (state.selectedCode) {
+          selectStudentForGrading(state.selectedCode, true);
+        }
+        if (notify) {
+          showToast('Synced ' + state.roster.length + ' students (' + state.submissions.length + ' submitted).', 'success');
+        }
+      } catch (err) {
+        showToast('Sync failed: ' + err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // GRADEBOOK & MERGED ROSTER VIEW
+    // =========================================================================
+    function getMergedRows() {
+      const subMap = {};
+      state.submissions.forEach(s => {
+        if (s.code) subMap[String(s.code).toUpperCase()] = s;
+      });
+
+      const seen = new Set();
+      const rows = [];
+
+      state.roster.forEach(r => {
+        const code = String(r.code || '').toUpperCase();
+        if (!code) return;
+        seen.add(code);
+        const sub = subMap[code] || null;
+        rows.push({
+          code: code,
+          name: r.name || (sub ? sub.name : ''),
+          className: r.className || (sub ? sub.className : ''),
+          khmerName: r.khmerName || (sub ? sub.khmerName : ''),
+          studentId: r.studentId || (sub ? sub.studentId : ''),
+          submitted: Boolean(sub),
+          status: sub ? (sub.status || 'Submitted') : 'Not Submitted',
+          totalScore: sub && sub.totalScore !== null && sub.totalScore !== '' ? Number(sub.totalScore) : null,
+          part1: sub ? sub.part1 : null,
+          part2: sub ? sub.part2 : null,
+          part3: sub ? sub.part3 : null,
+          part4: sub ? sub.part4 : null,
+          part5: sub ? sub.part5 : null,
+          pages: sub ? (sub.pages || 0) : 0,
+          driveUrl: sub ? (sub.driveUrl || '') : '',
+          timestamp: sub ? (sub.timestamp || '') : '',
+          notes: sub ? (sub.notes || '') : ''
+        });
+      });
+
+      // Include any stray rows in Scores not in Roster
+      state.submissions.forEach(sub => {
+        const code = String(sub.code || '').toUpperCase();
+        if (!code || seen.has(code)) return;
+        rows.push({
+          code: code,
+          name: sub.name || '',
+          className: sub.className || '',
+          khmerName: sub.khmerName || '',
+          studentId: sub.studentId || '',
+          submitted: true,
+          status: sub.status || 'Submitted',
+          totalScore: sub.totalScore !== null && sub.totalScore !== '' ? Number(sub.totalScore) : null,
+          part1: sub.part1,
+          part2: sub.part2,
+          part3: sub.part3,
+          part4: sub.part4,
+          part5: sub.part5,
+          pages: sub.pages || 0,
+          driveUrl: sub.driveUrl || '',
+          timestamp: sub.timestamp || '',
+          notes: sub.notes || ''
+        });
+      });
+
+      return rows;
+    }
+
+    function populateClassFilter() {
+      const sel = document.getElementById('gb-class-filter');
+      const current = sel.value;
+      const classes = Array.from(new Set(state.roster.map(r => r.className).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="ALL">All Classes</option>' +
+        classes.map(c => `<option value="${escapeHtml(c)}">Class ${escapeHtml(c)}</option>`).join('');
+      if (classes.includes(current)) sel.value = current;
+    }
+
+    function populateStudentPicker() {
+      const sel = document.getElementById('gw-student-picker');
+      const rows = getMergedRows();
+      sel.innerHTML = '<option value="">Jump to student...</option>' +
+        rows.map(r => {
+          const mark = r.totalScore !== null ? ` [${r.totalScore}/100]` : (r.submitted ? ' [Submitted]' : '');
+          return `<option value="${escapeHtml(r.code)}">${escapeHtml(r.code)} — ${escapeHtml(r.name)} (${escapeHtml(r.className)})${mark}</option>`;
+        }).join('');
+      if (state.selectedCode) sel.value = state.selectedCode;
+    }
+
+    function renderGradebook() {
+      const allRows = getMergedRows();
+      const q = document.getElementById('gb-search').value.trim().toLowerCase();
+      const clsFilter = document.getElementById('gb-class-filter').value;
+      const statusFilter = document.getElementById('gb-status-filter').value;
+
+      // Update KPIs across active class filter (or all)
+      const kpiScope = clsFilter === 'ALL' ? allRows : allRows.filter(r => r.className === clsFilter);
+      const total = kpiScope.length;
+      const submitted = kpiScope.filter(r => r.submitted).length;
+      const gradedRows = kpiScope.filter(r => r.totalScore !== null && !Number.isNaN(r.totalScore));
+      const missing = total - submitted;
+      const avg = gradedRows.length
+        ? (gradedRows.reduce((s, r) => s + r.totalScore, 0) / gradedRows.length).toFixed(1)
+        : null;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-submitted').textContent = submitted;
+      document.getElementById('kpi-submitted-pct').textContent = total ? Math.round((submitted / total) * 100) + '% turned in' : '0% turned in';
+      document.getElementById('kpi-graded').textContent = gradedRows.length;
+      document.getElementById('kpi-avg').textContent = avg !== null ? 'Avg: ' + avg + ' / 100' : 'Avg: —';
+      document.getElementById('kpi-missing').textContent = missing;
+
+      const filtered = allRows.filter(r => {
+        if (clsFilter !== 'ALL' && r.className !== clsFilter) return false;
+        if (statusFilter === 'SUBMITTED' && !r.submitted) return false;
+        if (statusFilter === 'MISSING' && r.submitted) return false;
+        if (statusFilter === 'GRADED' && r.totalScore === null) return false;
+        if (statusFilter === 'PENDING' && !(r.submitted && r.totalScore === null)) return false;
+        if (q) {
+          const hay = (r.code + ' ' + r.name + ' ' + r.khmerName + ' ' + r.studentId + ' ' + r.className).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('gradebook-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-light);">No matching students found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        let badgeCls = 'badge-slate';
+        if (r.totalScore !== null) badgeCls = 'badge-green';
+        else if (r.submitted) badgeCls = 'badge-amber';
+
+        const partsText = [r.part1, r.part2, r.part3, r.part4, r.part5]
+          .map(v => (v === null || v === '' || v === undefined) ? '–' : v)
+          .join(' / ');
+
+        return `
+          <tr>
+            <td class="mono" style="font-weight:700;">${escapeHtml(r.code)}</td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(r.name || '—')}</div>
+              ${r.khmerName ? `<div class="text-sm text-muted">${escapeHtml(r.khmerName)}</div>` : ''}
+            </td>
+            <td><span class="badge badge-slate">${escapeHtml(r.className || '—')}</span></td>
+            <td><span class="badge ${badgeCls}">${escapeHtml(r.status)}</span></td>
+            <td style="font-weight:800; font-size:15px;">${r.totalScore !== null ? r.totalScore : '—'}</td>
+            <td class="mono text-sm text-muted">${escapeHtml(partsText)}</td>
+            <td>${r.pages || '—'}</td>
+            <td class="text-sm text-muted">${escapeHtml(r.timestamp || '—')}</td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${r.driveUrl ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(r.driveUrl)}" target="_blank" rel="noopener noreferrer">Drive</a>` : ''}
+                <button class="btn btn-primary btn-sm" onclick="openStudentInGrader('${escapeHtml(r.code)}')">Grade</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportGradebookCSV() {
+      const rows = getMergedRows();
+      const headers = ['Code', 'Name', 'Class', 'Khmer name', 'Student ID', 'Status', 'Total Score', 'Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Pages', 'Timestamp', 'Drive Folder', 'Notes'];
+      const lines = [headers.join(',')];
+      rows.forEach(r => {
+        const vals = [
+          r.code, r.name, r.className, r.khmerName, r.studentId, r.status,
+          r.totalScore !== null ? r.totalScore : '',
+          r.part1 ?? '', r.part2 ?? '', r.part3 ?? '', r.part4 ?? '', r.part5 ?? '',
+          r.pages || '', r.timestamp || '', r.driveUrl || '', r.notes || ''
+        ].map(v => '"' + String(v).replace(/"/g, '""') + '"');
+        lines.push(vals.join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Grade10_English_Summative_Scores.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // GRADING WORKSPACE
+    // =========================================================================
+    function openStudentInGrader(code) {
+      switchTeacherTab('grader');
+      selectStudentForGrading(code);
+    }
+
+    function selectStudentForGrading(code, keepViewer) {
+      if (!code) return;
+      const rows = getMergedRows();
+      const student = rows.find(r => r.code === String(code).toUpperCase());
+      if (!student) return;
+
+      state.selectedCode = student.code;
+      document.getElementById('gw-student-picker').value = student.code;
+      document.getElementById('gw-code-badge').textContent = student.code;
+      document.getElementById('gw-student-name').textContent = student.name || 'Unnamed Student';
+      const metaBits = [student.className ? 'Class ' + student.className : '', student.khmerName, student.studentId].filter(Boolean);
+      document.getElementById('gw-student-meta').textContent = metaBits.join(' · ');
+
+      const driveBtn = document.getElementById('gw-drive-btn');
+      if (student.driveUrl) {
+        driveBtn.href = student.driveUrl;
+        driveBtn.classList.remove('hidden');
+      } else {
+        driveBtn.classList.add('hidden');
+      }
+
+      document.getElementById('score-p1').value = student.part1 ?? '';
+      document.getElementById('score-p2').value = student.part2 ?? '';
+      document.getElementById('score-p3').value = student.part3 ?? '';
+      document.getElementById('score-p4').value = student.part4 ?? '';
+      document.getElementById('score-p5').value = student.part5 ?? '';
+      document.getElementById('score-total').value = student.totalScore !== null ? student.totalScore : '';
+      document.getElementById('score-notes').value = student.notes || '';
+
+      const statusSel = document.getElementById('score-status');
+      const statusOptions = Array.from(statusSel.options).map(o => o.value);
+      statusSel.value = statusOptions.includes(student.status) ? student.status : 'Teacher Graded';
+
+      updateTotalBadge();
+
+      if (!keepViewer) {
+        state.teacherPages = [];
+        state.teacherPageIdx = 0;
+        renderTeacherViewer();
+      }
+    }
+
+    function recalcTotalFromParts() {
+      const ids = ['score-p1', 'score-p2', 'score-p3', 'score-p4', 'score-p5'];
+      let hasAny = false;
+      let sum = 0;
+      ids.forEach(id => {
+        const raw = document.getElementById(id).value;
+        if (raw !== '') {
+          hasAny = true;
+          sum += Number(raw) || 0;
+        }
+      });
+      if (hasAny) {
+        document.getElementById('score-total').value = Math.min(100, Math.round(sum * 10) / 10);
+      }
+      updateTotalBadge();
+    }
+
+    function updateTotalBadge() {
+      const raw = document.getElementById('score-total').value;
+      const disp = document.getElementById('gw-total-display');
+      const badge = document.getElementById('gw-letter-badge');
+
+      if (raw === '') {
+        disp.textContent = '—';
+        badge.className = 'badge badge-slate mt-2';
+        badge.textContent = 'Not Graded';
+        return;
+      }
+
+      const val = Number(raw);
+      disp.textContent = val;
+      if (val >= 90) { badge.className = 'badge badge-green mt-2'; badge.textContent = 'Grade A · Excellent'; }
+      else if (val >= 80) { badge.className = 'badge badge-green mt-2'; badge.textContent = 'Grade B · Very Good'; }
+      else if (val >= 70) { badge.className = 'badge badge-blue mt-2'; badge.textContent = 'Grade C · Good'; }
+      else if (val >= 50) { badge.className = 'badge badge-amber mt-2'; badge.textContent = 'Grade D · Pass'; }
+      else { badge.className = 'badge badge-red mt-2'; badge.textContent = 'Grade F · Needs Support'; }
+    }
+
+    async function saveCurrentGrade(advanceNext) {
+      if (!state.selectedCode) {
+        showToast('Select a student first.', 'error');
+        return;
+      }
+
+      const rows = getMergedRows();
+      const student = rows.find(r => r.code === state.selectedCode);
+      const btn = document.getElementById(advanceNext ? 'btn-save-next' : 'btn-save-grade');
+      const origText = btn.textContent;
+      setButtonLoading(btn, true, 'Saving...');
+
+      try {
+        const readNum = (id) => {
+          const v = document.getElementById(id).value;
+          return v === '' ? '' : Number(v);
+        };
+
+        const payload = {
+          action: 'save_grade',
+          pin: state.teacherPin,
+          student: {
+            code: state.selectedCode,
+            name: student ? student.name : '',
+            className: student ? student.className : '',
+            khmerName: student ? student.khmerName : '',
+            studentId: student ? student.studentId : '',
+            status: document.getElementById('score-status').value,
+            totalScore: readNum('score-total'),
+            part1: readNum('score-p1'),
+            part2: readNum('score-p2'),
+            part3: readNum('score-p3'),
+            part4: readNum('score-p4'),
+            part5: readNum('score-p5'),
+            notes: document.getElementById('score-notes').value.trim()
+          }
+        };
+
+        const res = await callGas(payload);
+        if (!res.ok) throw new Error(res.error || 'Save failed.');
+
+        showToast('Saved score for ' + (student ? student.name : state.selectedCode) + ' to Google Sheet!', 'success');
+        await syncTeacherData(false);
+
+        if (advanceNext) {
+          const updatedRows = getMergedRows();
+          const pending = updatedRows.filter(r => r.submitted && r.totalScore === null && r.code !== state.selectedCode);
+          if (pending.length) {
+            selectStudentForGrading(pending[0].code);
+          } else {
+            showToast('All submitted papers have been graded!', 'success');
+          }
+        }
+      } catch (err) {
+        showToast('Error saving grade: ' + err.message, 'error');
+      } finally {
+        setButtonLoading(btn, false, origText);
+      }
+    }
+
+    // Teacher local viewer + Red Pen
+    function renderTeacherViewer() {
+      const empty = document.getElementById('teacher-viewer-empty');
+      const stack = document.getElementById('teacher-canvas-stack');
+      const nav = document.getElementById('teacher-page-nav');
+      const img = document.getElementById('teacher-page-img');
+      const ind = document.getElementById('teacher-page-indicator');
+
+      if (!state.teacherPages.length) {
+        empty.classList.remove('hidden');
+        stack.classList.add('hidden');
+        nav.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      stack.classList.remove('hidden');
+      nav.classList.remove('hidden');
+
+      const page = state.teacherPages[state.teacherPageIdx];
+      ind.textContent = 'Page ' + (state.teacherPageIdx + 1) + ' of ' + state.teacherPages.length;
+      img.onload = () => {
+        const canvas = document.getElementById('teacher-pen-canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+      };
+      img.src = page.dataUrl;
+    }
+
+    function stepTeacherPage(dir) {
+      const next = state.teacherPageIdx + dir;
+      if (next < 0 || next >= state.teacherPages.length) return;
+      state.teacherPageIdx = next;
+      renderTeacherViewer();
+    }
+
+    function toggleRedPen() {
+      state.penEnabled = !state.penEnabled;
+      const btn = document.getElementById('btn-toggle-pen');
+      btn.textContent = state.penEnabled ? 'Red Pen: On' : 'Red Pen: Off';
+      btn.classList.toggle('btn-danger-soft', state.penEnabled);
+      btn.classList.toggle('btn-outline', !state.penEnabled);
+      document.getElementById('teacher-pen-canvas').style.cursor = state.penEnabled ? 'crosshair' : 'default';
+    }
+
+    function clearPenMarks() {
+      const canvas = document.getElementById('teacher-pen-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function initRedPenCanvas() {
+      const canvas = document.getElementById('teacher-pen-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return {
+          x: ((pt.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((pt.clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      const start = (e) => {
+        if (!state.penEnabled) return;
+        e.preventDefault();
+        state.penDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      const move = (e) => {
+        if (!state.penEnabled || !state.penDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = Math.max(3, canvas.width / 320);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      };
+
+      const stop = () => { state.penDrawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', stop);
+    }
+
+    // =========================================================================
+    // SETTINGS & EXCEL ROSTER IMPORT
+    // =========================================================================
+    function saveScriptUrlSetting() {
+      const val = document.getElementById('settings-script-url').value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        showToast('Please enter a valid Google Apps Script /exec URL.', 'error');
+        return;
+      }
+      state.scriptUrl = val;
+      localStorage.setItem('markflow_script_url', val);
+      updateShareUrlField();
+      showToast('Saved backend URL.', 'success');
+    }
+
+    function resetDefaultScriptUrl() {
+      state.scriptUrl = DEFAULT_SCRIPT_URL;
+      localStorage.removeItem('markflow_script_url');
+      document.getElementById('settings-script-url').value = DEFAULT_SCRIPT_URL;
+      updateShareUrlField();
+      showToast('Restored built-in Google Sheet URL.', 'success');
+    }
+
+    function updateShareUrlField() {
+      const shareInput = document.getElementById('student-share-url');
+      if (!shareInput) return;
+      const base = window.location.origin === 'null' ? window.location.href : (window.location.origin + window.location.pathname);
+      shareInput.value = base;
+    }
+
+    function copyShareUrl() {
+      const val = document.getElementById('student-share-url').value;
+      navigator.clipboard.writeText(val).then(
+        () => showToast('Student portal link copied!', 'success'),
+        () => showToast('Copy failed — select and copy the link manually.', 'error')
+      );
+    }
+
+    async function testBackendConnection() {
+      const box = document.getElementById('settings-test-output');
+      box.className = 'alert alert-info mt-3';
+      box.textContent = 'Testing connection to Google Sheet...';
+      box.classList.remove('hidden');
+
+      try {
+        const res = await callGas({ action: 'ping', pin: state.teacherPin });
+        if (!res.ok) throw new Error(res.error || 'Connection failed.');
+        box.className = 'alert alert-success mt-3';
+        box.innerHTML = `<strong>Connected!</strong> Roster: ${res.rosterCount} students · Submissions: ${res.submissionCount} · Server AI Auto-Grading: ${res.aiConfigured ? 'Enabled' : 'Off (Manual grading ready)'}`;
+      } catch (err) {
+        box.className = 'alert alert-error mt-3';
+        box.textContent = 'Connection error: ' + err.message;
+      }
+    }
+
+    function handleRosterFileImport(file) {
+      if (!file || !window.XLSX) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
+          const parsed = [];
+          rawRows.forEach((row, idx) => {
+            const code = String(row[0] || '').trim().toUpperCase();
+            if (!code) return;
+            if (idx === 0 && (code === 'CODE' || code === 'STUDENT CODE')) return;
+            parsed.push({
+              code: code,
+              name: String(row[1] || '').trim(),
+              className: String(row[2] || '').trim(),
+              khmerName: String(row[3] || '').trim(),
+              studentId: String(row[4] || '').trim()
+            });
+          });
+          state.pendingRosterImport = parsed;
+          document.getElementById('roster-import-summary').textContent = parsed.length + ' students parsed from ' + file.name;
+          const sample = parsed.slice(0, 3).map(r => `${r.code} (${r.name})`).join(', ');
+          document.getElementById('roster-import-sample').textContent = sample ? 'Preview: ' + sample + '...' : 'No rows found.';
+          document.getElementById('roster-import-preview').classList.remove('hidden');
+        } catch (err) {
+          showToast('Could not read Excel file: ' + err.message, 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function pushRosterToSheet() {
+      if (!state.pendingRosterImport.length) return;
+      const btn = document.getElementById('btn-push-roster');
+      setButtonLoading(btn, true, 'Syncing...');
+      try {
+        const res = await callGas({
+          action: 'sync_roster',
+          pin: state.teacherPin,
+          roster: state.pendingRosterImport
+        });
+        if (!res.ok) throw new Error(res.error || 'Sync failed.');
+        showToast('Updated Roster tab with ' + res.rosterCount + ' students!', 'success');
+        await syncTeacherData(false);
+      } catch (err) {
+        showToast('Roster sync failed: ' + err.message, 'error');
+      } finally {
+        setButtonLoading(btn, false, 'Push to Google Sheet');
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function showInlineError(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function setButtonLoading(btn, isLoading, text) {
+      btn.disabled = isLoading;
+      if (isLoading) {
+        btn.innerHTML = '<span class="spinner"></span> ' + escapeHtml(text);
+      } else {
+        btn.textContent = text;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
